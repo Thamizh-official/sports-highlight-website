@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Sports Highlight Generation | AI-Powered Audio-Visual Cue Detection</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#070a12',
+                        cardbg: 'rgba(15, 23, 42, 0.75)',
+                        cyanaccent: '#00f0ff',
+                        blueaccent: '#3b82f6',
+                        neonpurple: '#8b5cf6',
+                        neongreen: '#10b981',
+                        neonorange: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-darkbg text-slate-100 antialiased selection:bg-cyan-500 selection:text-black">
+
+    <!-- Ambient Glowing Background Spheres -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-40 -left-40 w-96 h-96 radial-glow-cyan rounded-full blur-3xl opacity-60"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 radial-glow-purple rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute bottom-10 left-1/4 w-[30rem] h-[30rem] radial-glow-blue rounded-full blur-3xl opacity-40"></div>
+        <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/80 border-b border-slate-800/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Project Badge -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="zap" class="w-6 h-6 text-black stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading text-lg font-bold tracking-tight text-white group-hover:text-cyan-400 transition-colors">
+                            Highlight<span class="text-cyan-400">AI</span>
+                        </span>
+                        <span class="block text-[10px] uppercase font-mono tracking-widest text-slate-400">Audio-Visual Cue Detection</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#about" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors">About</a>
+                    <a href="#demo" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors">4 Real Sports Videos & Upload</a>
+                    <a href="#how-it-works" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors">How It Works</a>
+                    <a href="#features" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors">Features</a>
+                    <a href="#use-cases" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors">Use Cases</a>
+                    <a href="#team" class="nav-link text-slate-300 hover:text-cyan-400 transition-colors">Team</a>
+                </nav>
+
+                <!-- Header CTA Button -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#demo" class="px-5 py-2.5 text-sm font-semibold rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-black hover:from-cyan-400 hover:to-blue-500 transition-all shadow-lg shadow-cyan-500/25 flex items-center space-x-2">
+                        <span>Project Demo</span>
+                        <i data-lucide="play-circle" class="w-4 h-4 text-black"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900">About</a>
+            <a href="#demo" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900">4 Real Sports Videos & Upload</a>
+            <a href="#how-it-works" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900">How It Works</a>
+            <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900">Features</a>
+            <a href="#use-cases" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900">Use Cases</a>
+            <a href="#team" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900">Team & Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10">
+
+        <!-- SECTION 1: HERO SECTION -->
+        <section class="relative min-h-[90vh] flex items-center justify-center pt-12 pb-20 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                
+                <!-- Tagline Badge -->
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-panel border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-8 animate-float">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span>College Capstone & Research Project 2026</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="text-slate-300 flex items-center"><i data-lucide="award" class="w-3.5 h-3.5 mr-1 text-amber-400"></i> AI & Computer Vision</span>
+                </div>
+
+                <!-- Hero Title -->
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.15] mb-6">
+                    Automated Sports Highlight Generation<br class="hidden sm:inline">
+                    <span class="text-gradient">Using Audio-Visual Cue Detection</span>
+                </h1>
+
+                <!-- Short Catchy Tagline -->
+                <p class="max-w-3xl mx-auto text-lg sm:text-xl text-slate-300 font-normal leading-relaxed mb-10">
+                    <strong class="text-cyan-300 font-semibold">Never miss a moment</strong> — AI-powered sports highlights, automatically generated by synchronizing crowd acoustics, commentator pitch spikes, and computer vision event tracking.
+                </p>
+
+                <!-- Hero Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#demo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-black font-bold text-base hover:opacity-95 transition-all shadow-xl shadow-cyan-500/25 flex items-center justify-center space-x-3 group">
+                        <span>Launch Real Sports Match Demo</span>
+                        <i data-lucide="sparkles" class="w-5 h-5 text-black group-hover:rotate-12 transition-transform"></i>
+                    </a>
+                    <a href="#how-it-works" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-cyan-500/50 font-semibold text-base transition-all flex items-center justify-center space-x-2">
+                        <span>View Architecture</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4 text-cyan-400"></i>
+                    </a>
+                </div>
+
+                <!-- Key Metric Badges -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="glass-panel p-5 rounded-2xl text-center border-slate-800">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-cyan-400 font-heading">90%+</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Editing Time Saved</div>
+                    </div>
+                    <div class="glass-panel p-5 rounded-2xl text-center border-slate-800">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-blue-400 font-heading">Dual-Stream</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Audio + Visual ML</div>
+                    </div>
+                    <div class="glass-panel p-5 rounded-2xl text-center border-slate-800">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-heading">&lt; 30s</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Real-time Processing</div>
+                    </div>
+                    <div class="glass-panel p-5 rounded-2xl text-center border-slate-800">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-purple-400 font-heading">Multi-Sport</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Football, Cricket, NBA, Tennis</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- INTERACTIVE AI DEMO: 4 REAL SPORTS MATCH VIDEOS & FILE UPLOADER -->
+        <section id="demo" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <h2 class="text-xs uppercase font-mono tracking-widest text-cyan-400 mb-2">Live Capstone Demo Player</h2>
+                    <h3 class="text-3xl sm:text-4xl font-bold font-heading">4 Real Sports Match Video Demos</h3>
+                    <p class="text-slate-400 mt-3 text-base">Select any of the <strong>4 real sports videos below</strong> to play actual match footage and see the AI cue detector extract timestamped highlights in real-time!</p>
+                </div>
+
+                <!-- 4 Sport Video Selector Tabs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto mb-6">
+                    <button onclick="setSport('football')" data-sport="football" class="sport-tab-btn px-4 py-3 rounded-xl border text-sm font-semibold transition-all flex items-center justify-center space-x-2 bg-cyan-500/20 border-cyan-400 text-cyan-300 glow-box-cyan">
+                        <i data-lucide="trophy" class="w-4 h-4"></i>
+                        <span>1. Football Match</span>
+                    </button>
+                    <button onclick="setSport('cricket')" data-sport="cricket" class="sport-tab-btn px-4 py-3 rounded-xl border text-sm font-semibold transition-all flex items-center justify-center space-x-2 bg-slate-800/60 border-slate-700/60 text-slate-400 hover:text-white">
+                        <i data-lucide="target" class="w-4 h-4"></i>
+                        <span>2. Cricket Match</span>
+                    </button>
+                    <button onclick="setSport('basketball')" data-sport="basketball" class="sport-tab-btn px-4 py-3 rounded-xl border text-sm font-semibold transition-all flex items-center justify-center space-x-2 bg-slate-800/60 border-slate-700/60 text-slate-400 hover:text-white">
+                        <i data-lucide="activity" class="w-4 h-4"></i>
+                        <span>3. Basketball Match</span>
+                    </button>
+                    <button onclick="setSport('tennis')" data-sport="tennis" class="sport-tab-btn px-4 py-3 rounded-xl border text-sm font-semibold transition-all flex items-center justify-center space-x-2 bg-slate-800/60 border-slate-700/60 text-slate-400 hover:text-white">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>4. Tennis Match</span>
+                    </button>
+                </div>
+
+                <!-- Drag & Drop Upload Dropzone Card -->
+                <div id="video-dropzone" class="mb-6 p-5 rounded-2xl glass-panel border-2 border-dashed border-cyan-500/30 hover:border-cyan-400 bg-slate-950/60 text-center cursor-pointer transition-all group">
+                    <input type="file" id="video-file-input" accept="video/*" class="hidden">
+                    <div class="flex items-center justify-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="text-sm font-bold text-white font-heading">
+                                Upload 1-Hour or Full Match Video: <span class="text-cyan-400 underline">Click / Drop MP4 File Here</span>
+                            </h4>
+                            <p class="text-[11px] text-slate-400">Supports full 1-hour matches (MP4, MOV, MKV). AI will dynamically extract highlights to your chosen duration below.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HIGHLIGHT DURATION & CUSTOMIZATION CONTROLS -->
+                <div class="mb-8 p-6 rounded-3xl glass-panel border border-cyan-500/30 bg-slate-900/80 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600"></div>
+
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center">
+                                    <i data-lucide="sliders" class="w-3 h-3 mr-1"></i> Highlight Duration Engine
+                                </span>
+                                <span id="match-duration-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase bg-slate-800 text-slate-300 border border-slate-700 flex items-center">
+                                    <i data-lucide="clock" class="w-3 h-3 mr-1 text-slate-400"></i> Full Match: <strong class="text-cyan-400 ml-1">60:00 (1 Hour)</strong>
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white font-heading">
+                                Choose Highlight Length & Custom AI Density
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">
+                                Select how long you want the final highlight video to be. The AI ranks audio cheers and visual goals to fit the exact duration.
+                            </p>
+                        </div>
+
+                        <!-- Quick Summary Badges -->
+                        <div class="flex items-center space-x-3 bg-slate-950/80 px-4 py-2.5 rounded-2xl border border-slate-800 self-start md:self-auto">
+                            <div class="text-right">
+                                <div class="text-[10px] uppercase font-mono text-slate-400">Target Duration</div>
+                                <div id="target-duration-display" class="text-lg font-extrabold text-cyan-400 font-mono">10 Mins</div>
+                            </div>
+                            <div class="h-8 w-px bg-slate-800"></div>
+                            <div>
+                                <div class="text-[10px] uppercase font-mono text-slate-400">Condensed Ratio</div>
+                                <div id="compression-display" class="text-lg font-extrabold text-emerald-400 font-mono">83.3% Saved</div>
+                            </div>
+                            <div class="h-8 w-px bg-slate-800"></div>
+                            <div>
+                                <div class="text-[10px] uppercase font-mono text-slate-400">Selected Moments</div>
+                                <div id="target-moments-count" class="text-lg font-extrabold text-purple-400 font-mono">7 Clips</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Timing Preset Options -->
+                    <div class="mb-5">
+                        <label class="block text-xs font-mono uppercase text-slate-300 mb-2.5 flex items-center justify-between">
+                            <span><strong class="text-cyan-400 font-bold">1. Quick Presets</strong> (Select your target highlight length):</span>
+                            <span class="text-[11px] text-slate-400 normal-case">4 Duration Tiers</span>
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <!-- 5 Mins -->
+                            <button type="button" onclick="setHighlightDuration(5)" data-duration="5" class="duration-preset-btn p-3.5 rounded-2xl border text-left transition-all bg-slate-800/40 border-slate-700/60 hover:border-cyan-500/50 group">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-mono text-cyan-400 flex items-center"><i data-lucide="zap" class="w-3.5 h-3.5 mr-1"></i> Quick Blitz</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 font-mono">Top Moments</span>
+                                </div>
+                                <div class="text-xl font-bold text-white group-hover:text-cyan-300">5 Mins</div>
+                                <p class="text-[11px] text-slate-400 mt-1">~4 Key events (Goals & Top saves)</p>
+                            </button>
+
+                            <!-- 10 Mins -->
+                            <button type="button" onclick="setHighlightDuration(10)" data-duration="10" class="duration-preset-btn p-3.5 rounded-2xl border text-left transition-all bg-cyan-500/20 border-cyan-400 text-cyan-300 glow-box-cyan group">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-mono text-cyan-400 flex items-center"><i data-lucide="flame" class="w-3.5 h-3.5 mr-1"></i> Standard</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono font-bold">Recommended</span>
+                                </div>
+                                <div class="text-xl font-bold text-white group-hover:text-cyan-300">10 Mins</div>
+                                <p class="text-[11px] text-slate-300 mt-1">~7 Key events (Chances, fouls & goals)</p>
+                            </button>
+
+                            <!-- 15 Mins -->
+                            <button type="button" onclick="setHighlightDuration(15)" data-duration="15" class="duration-preset-btn p-3.5 rounded-2xl border text-left transition-all bg-slate-800/40 border-slate-700/60 hover:border-cyan-500/50 group">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-mono text-purple-400 flex items-center"><i data-lucide="target" class="w-3.5 h-3.5 mr-1"></i> Extended</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 font-mono">Detailed</span>
+                                </div>
+                                <div class="text-xl font-bold text-white group-hover:text-cyan-300">15 Mins</div>
+                                <p class="text-[11px] text-slate-400 mt-1">~10 Key events (Build-ups & drama)</p>
+                            </button>
+
+                            <!-- 20 Mins -->
+                            <button type="button" onclick="setHighlightDuration(20)" data-duration="20" class="duration-preset-btn p-3.5 rounded-2xl border text-left transition-all bg-slate-800/40 border-slate-700/60 hover:border-cyan-500/50 group">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-mono text-blue-400 flex items-center"><i data-lucide="trophy" class="w-3.5 h-3.5 mr-1"></i> Deep Review</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 font-mono">Comprehensive</span>
+                                </div>
+                                <div class="text-xl font-bold text-white group-hover:text-cyan-300">20 Mins</div>
+                                <p class="text-[11px] text-slate-400 mt-1">~14 Key events (Tactical full match review)</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Custom Duration Slider & Custom Minute Box -->
+                    <div class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="custom-duration-slider" class="text-xs font-mono uppercase text-slate-300 flex items-center">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 mr-1.5 text-cyan-400"></i>
+                                    <strong class="text-cyan-400">2. Custom Timing Range</strong> (Adjust any duration):
+                                </label>
+                                <span class="text-xs font-mono text-cyan-400 font-bold" id="custom-slider-val-label">10 Minutes Selected</span>
+                            </div>
+                            <input id="custom-duration-slider" type="range" min="1" max="45" value="10" step="1" 
+                                oninput="onCustomSliderChange(this.value)"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400 focus:outline-none">
+                            <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                                <span>1 min (Ultra Blitz)</span>
+                                <span>10 mins</span>
+                                <span>20 mins</span>
+                                <span>30 mins</span>
+                                <span>45 mins</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 border-t md:border-t-0 md:border-l border-slate-800 pt-3 md:pt-0 md:pl-5">
+                            <div>
+                                <label class="block text-[11px] font-mono text-slate-400 mb-1">Set Exact Mins:</label>
+                                <div class="flex items-center">
+                                    <input type="number" id="custom-duration-input" min="1" max="60" value="10" 
+                                        onchange="onCustomInputChange(this.value)"
+                                        class="w-20 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm text-cyan-300 font-mono focus:border-cyan-400 focus:outline-none text-center">
+                                    <span class="text-xs text-slate-400 ml-1.5 font-mono">mins</span>
+                                </div>
+                            </div>
+                            <button id="btn-apply-custom-duration" onclick="applyCustomDuration()" class="mt-4 px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold rounded-xl text-xs transition-all shadow-lg shadow-cyan-500/20 flex items-center space-x-1.5">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>Apply Timing</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Simulator Panel -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 border-cyan-500/20 shadow-2xl">
+                    
+                    <!-- Match Title Bar -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-5 mb-6 gap-4">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono uppercase bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-1">Active Match Stream Analysis</span>
+                            <h4 id="demo-match-title" class="text-xl font-bold text-white font-heading">UEFA Champions League - Real Madrid vs Barcelona</h4>
+                        </div>
+                        <div class="flex items-center space-x-4 text-xs">
+                            <div class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800">
+                                <span class="text-slate-400">Highlights Extracted: </span>
+                                <strong id="demo-highlights-count" class="text-cyan-400 text-sm font-mono ml-1">4</strong>
+                            </div>
+                            <div class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800">
+                                <span class="text-slate-400">AI Model Confidence: </span>
+                                <strong id="demo-confidence" class="text-emerald-400 text-sm font-mono ml-1">98.4%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audio-Visual Waveform Canvas Box -->
+                    <div class="mb-6 bg-slate-950/90 rounded-2xl p-4 border border-slate-800 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-3 text-xs">
+                            <div class="flex items-center space-x-4">
+                                <span class="flex items-center text-cyan-400 font-mono"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 mr-1.5"></span> Crowd Acoustics dB (STFT)</span>
+                                <span class="flex items-center text-purple-400 font-mono"><span class="w-2.5 h-2.5 rounded-full bg-purple-400 mr-1.5"></span> Visual Motion Flow</span>
+                            </div>
+                            <span class="text-slate-400 font-mono text-[11px]">Real-Time Multimodal Cue Fusion</span>
+                        </div>
+
+                        <div class="w-full h-36 relative">
+                            <canvas id="waveform-canvas" class="w-full h-full block"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Grid: Detected Key Moments List + Real HTML5 Sports Video Player -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        
+                        <!-- Detected Events List -->
+                        <div class="lg:col-span-7">
+                            <h5 class="text-xs uppercase font-mono text-slate-400 tracking-wider mb-3 flex items-center">
+                                <i data-lucide="list-video" class="w-4 h-4 mr-1.5 text-cyan-400"></i>
+                                Extracted Highlight Moments (Click timestamp to play clip)
+                            </h5>
+                            <div id="demo-events-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                                <!-- Populated dynamically by app.js -->
+                            </div>
+                        </div>
+
+                        <!-- Active Highlight Video Player Box -->
+                        <div class="lg:col-span-5 bg-slate-950/80 rounded-2xl p-5 border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-mono text-cyan-400 flex items-center">
+                                        <i data-lucide="film" class="w-3.5 h-3.5 mr-1"></i> Real Sports Player
+                                    </span>
+                                    
+                                    <!-- Mode Switcher Buttons: Raw Input vs AI Highlights -->
+                                    <div class="flex items-center space-x-2">
+                                        <button id="unmute-sound-btn" class="px-2 py-1 rounded-lg text-xs font-mono bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 flex items-center space-x-1 transition-colors">
+                                            <i data-lucide="volume-x" class="w-3.5 h-3.5 mr-1"></i>
+                                            <span>Unmute Sound</span>
+                                        </button>
+                                        <div class="flex items-center space-x-1">
+                                            <button id="btn-mode-original" onclick="setViewMode('original')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-white flex items-center space-x-1">
+                                                <i data-lucide="video" class="w-3 h-3"></i>
+                                                <span>Raw Match</span>
+                                            </button>
+                                            <button id="btn-mode-highlight" onclick="setViewMode('highlight')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all bg-cyan-500/30 border border-cyan-400 text-cyan-200 flex items-center space-x-1 glow-box-cyan">
+                                                <i data-lucide="sparkles" class="w-3 h-3"></i>
+                                                <span>AI Reel</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Real HTML5 Video Player Container -->
+                                <div class="relative aspect-video rounded-xl bg-slate-900 border border-slate-800 overflow-hidden mb-4 shadow-xl">
+                                    <video id="demo-video-player" controls muted autoplay playsinline src="assets/videos/football.mp4" poster="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                                        Your browser does not support HTML5 video.
+                                    </video>
+
+                                    <!-- Dynamic AI Vision Bounding Box Overlay -->
+                                    <div id="ai-vision-overlay" class="absolute inset-0 pointer-events-none p-3 flex flex-col justify-between">
+                                        <div class="flex justify-between items-start">
+                                            <span id="ai-vision-title" class="px-2 py-1 rounded text-[10px] font-mono bg-cyan-500/90 text-black font-bold uppercase shadow-lg shadow-cyan-500/50">
+                                                ⚡ AI VISION: PLAYER TRACKING ACTIVE
+                                            </span>
+                                            <span id="ai-sound-peak" class="px-2 py-1 rounded text-[10px] font-mono bg-emerald-500/90 text-black font-bold uppercase shadow-lg">
+                                                STFT SPIKE +12.4dB
+                                            </span>
+                                        </div>
+
+                                        <!-- Target Bounding Box -->
+                                        <div class="w-24 h-32 border-2 border-cyan-400 rounded relative self-center animate-pulse shadow-lg shadow-cyan-500/30">
+                                            <span id="ai-bbox-label" class="absolute -top-4 left-0 text-[9px] font-mono font-bold bg-cyan-400 text-black px-1 rounded whitespace-nowrap">
+                                                PLAYER #9 (98%)
+                                            </span>
+                                        </div>
+
+                                        <div class="text-right">
+                                            <span id="preview-timestamp" class="px-2 py-0.5 rounded text-xs font-mono bg-slate-950/80 text-cyan-300 border border-cyan-500/40">
+                                                00:06
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex justify-between p-2 rounded bg-slate-900/60 border border-slate-800">
+                                        <span class="text-slate-400">Extracted Event:</span>
+                                        <span id="preview-event-name" class="font-bold text-white">Spectacular Goal Shot & Stadium Decibels</span>
+                                    </div>
+                                    <div class="flex justify-between p-2 rounded bg-slate-900/60 border border-slate-800">
+                                        <span class="text-slate-400">Audio Signal Trigger:</span>
+                                        <span id="preview-audio-tag" class="font-mono text-cyan-300">Spike +9.4dB</span>
+                                    </div>
+                                    <div class="flex justify-between p-2 rounded bg-slate-900/60 border border-slate-800">
+                                        <span class="text-slate-400">Visual Cue Trigger:</span>
+                                        <span id="preview-visual-tag" class="font-mono text-indigo-300">Net motion spike</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="alert('Exporting AI Trimmed Highlight Reel (.MP4)...')" class="w-full mt-4 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-semibold transition-colors flex items-center justify-center space-x-2">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Export Extracted Highlight Reel (.MP4)</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: ABOUT / OVERVIEW -->
+        <section id="about" class="py-20 border-t border-slate-800/60 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono uppercase tracking-wider">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                            <span>Project Overview</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-bold font-heading leading-tight">
+                            Smart Highlight Extraction Without Manual Editing
+                        </h2>
+                        <p class="text-slate-300 text-base leading-relaxed">
+                            Traditional sports highlight generation requires manual video logging, hours of manual trimming, and dedicated editing teams. 
+                        </p>
+                        <p class="text-slate-400 text-base leading-relaxed">
+                            Our capstone project presents an <strong class="text-slate-200">end-to-end automated framework</strong> that continuously scans full match video recordings. By fusing dual acoustic streams (stadium crowd roar and commentator vocal excitement) with visual cues (optical flow motion, scoreboard OCR, and camera cuts), the system autonomously identifies, trims, and outputs highlight clips with precise temporal accuracy.
+                        </p>
+
+                        <!-- Key Highlights Checklist -->
+                        <div class="space-y-3 pt-2">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                                </div>
+                                <span class="text-sm text-slate-300"><strong class="text-white">Dual-Modality Fusion:</strong> Combines acoustic energy spectral peaks with spatial keypoint computer vision.</span>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                                </div>
+                                <span class="text-sm text-slate-300"><strong class="text-white">Zero Manual Annotation:</strong> Eliminates human video logging overhead for live broadcasts.</span>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                                </div>
+                                <span class="text-sm text-slate-300"><strong class="text-white">Adaptive Timestamp Boundaries:</strong> Automatically appends 5s pre-event buildup and 5s post-event celebration.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dual Stream Visual Architecture Graphic -->
+                    <div class="lg:col-span-6">
+                        <div class="glass-panel p-6 sm:p-8 rounded-3xl border-slate-800 relative">
+                            
+                            <div class="text-xs font-mono uppercase text-slate-400 mb-6 flex items-center justify-between">
+                                <span>Multimodal Processing Architecture</span>
+                                <span class="text-cyan-400 font-bold">Dual-Stream Model</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <!-- Stream 1: Audio Signal Analysis -->
+                                <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between hover:border-cyan-500/40 transition-colors">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center">
+                                            <i data-lucide="mic" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-white">Audio Stream Processing</h4>
+                                            <p class="text-xs text-slate-400">Crowd Roar (dB) & Commentator Pitch (Hz)</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-cyan-500/20 text-cyan-300">Acoustic Signal</span>
+                                </div>
+
+                                <!-- Fusion Core Node -->
+                                <div class="flex items-center justify-center my-2">
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-b from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+                                        <i data-lucide="plus" class="w-5 h-5 text-black stroke-[3]"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Stream 2: Visual Cue Analysis -->
+                                <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between hover:border-purple-500/40 transition-colors">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center">
+                                            <i data-lucide="eye" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-white">Visual Stream Tracking</h4>
+                                            <p class="text-xs text-slate-400">Optical Flow, Replays & Scoreboard OCR</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-purple-500/20 text-purple-300">Computer Vision</span>
+                                </div>
+
+                                <!-- Output Highlight Node -->
+                                <div class="p-4 rounded-2xl bg-gradient-to-r from-cyan-950/60 to-indigo-950/60 border border-cyan-500/40 mt-4 text-center">
+                                    <div class="flex items-center justify-center space-x-2 text-cyan-300 font-bold text-sm">
+                                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                        <span>Automated High-Excitement Summary Reel</span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: HOW IT WORKS (CORE TECHNIQUES) -->
+        <section id="how-it-works" class="py-20 bg-slate-950/50 border-t border-slate-800/60 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs uppercase font-mono tracking-widest text-cyan-400 mb-2">Core Technical Stack</h2>
+                    <h3 class="text-3xl sm:text-5xl font-bold font-heading">How The AI System Works</h3>
+                    <p class="text-slate-400 mt-3 text-base">Five integrated audio-visual processing modules work in tandem to guarantee high-accuracy event extraction.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Technique 1: Crowd Noise Analysis -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-5">
+                            <i data-lucide="volume-2" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[11px] font-mono text-cyan-400 uppercase tracking-widest">Audio Module #1</span>
+                        <h4 class="text-xl font-bold font-heading mt-1 mb-3 text-white">Crowd Noise Analysis</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Detects sudden acoustic energy spikes in the audio track caused by stadium spectators roaring during goals, wickets, or buzzer beaters using Short-Time Fourier Transform (STFT).
+                        </p>
+                    </div>
+
+                    <!-- Technique 2: Commentator Excitement Detection -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400 flex items-center justify-center mb-5">
+                            <i data-lucide="radio" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[11px] font-mono text-blue-400 uppercase tracking-widest">Audio Module #2</span>
+                        <h4 class="text-xl font-bold font-heading mt-1 mb-3 text-white">Commentator Pitch Detection</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Monitors fundamental pitch frequency (F0) and vocal intensity of commentators to pinpoint dramatic narrative turning points and excited play-by-play calls.
+                        </p>
+                    </div>
+
+                    <!-- Technique 3: Player Movement Tracking -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center mb-5">
+                            <i data-lucide="move" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[11px] font-mono text-purple-400 uppercase tracking-widest">Visual Module #1</span>
+                        <h4 class="text-xl font-bold font-heading mt-1 mb-3 text-white">Player Movement Tracking</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Uses dense Optical Flow and YOLO player detection to spot rapid acceleration, squad huddles, team celebrations, and fast-break movements on the field.
+                        </p>
+                    </div>
+
+                    <!-- Technique 4: Scene Transition Recognition -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-5">
+                            <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[11px] font-mono text-emerald-400 uppercase tracking-widest">Visual Module #2</span>
+                        <h4 class="text-xl font-bold font-heading mt-1 mb-3 text-white">Scene & Replay Recognition</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Identifies broadcast graphic transitions, instant replay slow-motion cuts, and close-up camera switches that always follow critical match events.
+                        </p>
+                    </div>
+
+                    <!-- Technique 5: Event-Based Visual Cues -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-5">
+                            <i data-lucide="scan" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[11px] font-mono text-amber-400 uppercase tracking-widest">Visual Module #3</span>
+                        <h4 class="text-xl font-bold font-heading mt-1 mb-3 text-white">Event Visual Recognition</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Tracks dynamic scoreline updates using OCR on the broadcast scoreboard banner, referee goal/foul signals, and ball trajectory keypoints.
+                        </p>
+                    </div>
+
+                    <!-- Technique 6: Multimodal Decision Engine -->
+                    <div class="glass-panel p-6 rounded-2xl glass-panel-hover border-cyan-500/30 bg-cyan-950/20">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-black flex items-center justify-center mb-5 font-bold">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[11px] font-mono text-cyan-300 uppercase tracking-widest">Fusion Engine</span>
+                        <h4 class="text-xl font-bold font-heading mt-1 mb-3 text-white">Confidence Fusion Engine</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Combines acoustic scores and visual confidence vectors into a unified decision matrix, automatically exporting timed highlight clips.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 4: KEY FEATURES -->
+        <section id="features" class="py-20 border-t border-slate-800/60 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs uppercase font-mono tracking-widest text-cyan-400 mb-2">Project Capabilities</h2>
+                    <h3 class="text-3xl sm:text-5xl font-bold font-heading">Key Features & Benefits</h3>
+                    <p class="text-slate-400 mt-3 text-base">Designed for efficiency, accuracy, and seamless integration into broadcast workflows.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex space-x-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base text-white font-heading">Fully Automated Pipeline</h4>
+                            <p class="text-slate-400 text-sm mt-1">From raw video input to final stitched highlight MP4 file with zero human intervention.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex space-x-4">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base text-white font-heading">Saves Massive Editing Time</h4>
+                            <p class="text-slate-400 text-sm mt-1">Cuts down 2+ hours of manual footage trimming to under 30 seconds of automated processing.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex space-x-4">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base text-white font-heading">Smart Event Detection</h4>
+                            <p class="text-slate-400 text-sm mt-1">Accurately identifies goals, boundaries, wickets, saves, penalties, and clutch match-winning plays.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex space-x-4">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base text-white font-heading">Hybrid Machine Learning</h4>
+                            <p class="text-slate-400 text-sm mt-1">Synthesizes audio signal processing with deep convolutional computer vision models.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex space-x-4">
+                        <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="sliders" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base text-white font-heading">Custom Sensitivity Thresholds</h4>
+                            <p class="text-slate-400 text-sm mt-1">Adjustable excitement thresholds allow generating 3-minute extended reels or 30-second quick shorts.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex space-x-4">
+                        <div class="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base text-white font-heading">Multi-Sport Adaptability</h4>
+                            <p class="text-slate-400 text-sm mt-1">Pre-trained models adapt seamlessly across Football, Cricket, Basketball, Tennis, and Hockey.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 5: USE CASES -->
+        <section id="use-cases" class="py-20 bg-slate-950/50 border-t border-slate-800/60 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs uppercase font-mono tracking-widest text-cyan-400 mb-2">Target Applications</h2>
+                    <h3 class="text-3xl sm:text-5xl font-bold font-heading">Who Benefits From HighlightAI?</h3>
+                    <p class="text-slate-400 mt-3 text-base">Delivering value across media outlets, digital creators, and sports fan ecosystems.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <div class="glass-panel p-8 rounded-3xl border-slate-800 flex items-start space-x-5">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="tv" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white font-heading mb-2">Sports Broadcasters & OTT Networks</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Instantly generate post-match recap packages for TV broadcast and OTT platforms without waiting hours for video logging staff.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl border-slate-800 flex items-start space-x-5">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/30 text-blue-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="video" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white font-heading mb-2">Content Creators & Editors</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Accelerate YouTube commentary videos, reaction channels, and match breakdown clips by automatically surfacing key timestamps.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl border-slate-800 flex items-start space-x-5">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="smartphone" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white font-heading mb-2">Sports Fan Apps & Push Notifications</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Feed real-time 10-second highlight video push notifications to mobile sports fan applications seconds after a goal is scored.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl border-slate-800 flex items-start space-x-5">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="share-2" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white font-heading mb-2">Social Media Short-Form Clips</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Automatically crop vertical 9:16 short-form reels for Instagram, TikTok, and YouTube Shorts to maximize viewer engagement.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 6: WHY IT MATTERS -->
+        <section class="py-20 border-t border-slate-800/60 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="glass-panel rounded-3xl p-8 sm:p-12 border-cyan-500/20 bg-gradient-to-b from-slate-900/90 to-slate-950/90">
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="text-xs uppercase font-mono tracking-widest text-cyan-400">Impact & Value</span>
+                            <h3 class="text-3xl sm:text-4xl font-bold font-heading text-white">Why It Matters</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Sports viewership is shifting rapidly toward bite-sized, on-demand content. Manual video summarization fails to keep pace with hundreds of concurrent live matches.
+                            </p>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Our solution democratizes highlight generation for regional leagues, college sports, and independent broadcasters, giving fans instant access to high-excitement moments.
+                            </p>
+                        </div>
+
+                        <!-- Side Comparison Chart -->
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            
+                            <!-- Traditional Way -->
+                            <div class="p-6 rounded-2xl bg-rose-950/20 border border-rose-500/30">
+                                <div class="flex items-center space-x-2 text-rose-400 font-bold text-sm mb-3">
+                                    <i data-lucide="x-circle" class="w-5 h-5"></i>
+                                    <span>Traditional Manual Editing</span>
+                                </div>
+                                <ul class="space-y-2 text-xs text-slate-300">
+                                    <li class="flex items-center">• 2 to 4 hours per match clip</li>
+                                    <li class="flex items-center">• Requires skilled video editors</li>
+                                    <li class="flex items-center">• High labor cost per video</li>
+                                    <li class="flex items-center">• Delayed post-match publication</li>
+                                </ul>
+                            </div>
+
+                            <!-- Automated Way -->
+                            <div class="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-500/30">
+                                <div class="flex items-center space-x-2 text-emerald-400 font-bold text-sm mb-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                                    <span>AI Audio-Visual Generation</span>
+                                </div>
+                                <ul class="space-y-2 text-xs text-slate-200 font-medium">
+                                    <li class="flex items-center">• &lt; 30 seconds computation</li>
+                                    <li class="flex items-center">• 100% Automated AI pipeline</li>
+                                    <li class="flex items-center">• Zero operational edit cost</li>
+                                    <li class="flex items-center">• Instant live stream publishing</li>
+                                </ul>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 7: TEAM & CONTACT SECTION -->
+        <section id="team" class="py-20 bg-slate-950/50 border-t border-slate-800/60 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs uppercase font-mono tracking-widest text-cyan-400 mb-2">Project Developers</h2>
+                    <h3 class="text-3xl sm:text-5xl font-bold font-heading">Team & Project Information</h3>
+                    <p class="text-slate-400 mt-3 text-base">Developed as a Senior College Tech Capstone Project (2026).</p>
+                </div>
+
+                <!-- Team Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                    
+                    <div class="glass-panel p-6 rounded-2xl border-slate-800 text-center glass-panel-hover">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-slate-800 border-2 border-cyan-400 p-1 mb-4">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80" alt="Team Lead" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <h4 class="font-bold text-lg text-white font-heading">Alex Morgan</h4>
+                        <p class="text-xs text-cyan-400 font-mono">Lead AI Researcher</p>
+                        <p class="text-slate-400 text-xs mt-2">Specialized in Multimodal Machine Learning & Fusion Architectures.</p>
+                        <div class="flex items-center justify-center space-x-3 mt-4 text-slate-400">
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="github" class="w-4 h-4"></i></a>
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="mail" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border-slate-800 text-center glass-panel-hover">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-slate-800 border-2 border-blue-400 p-1 mb-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=250&q=80" alt="Audio Specialist" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <h4 class="font-bold text-lg text-white font-heading">David Chen</h4>
+                        <p class="text-xs text-blue-400 font-mono">Audio Signal Engineer</p>
+                        <p class="text-slate-400 text-xs mt-2">Focused on STFT acoustics, crowd decibels & Librosa spectral models.</p>
+                        <div class="flex items-center justify-center space-x-3 mt-4 text-slate-400">
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="github" class="w-4 h-4"></i></a>
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="mail" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border-slate-800 text-center glass-panel-hover">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-slate-800 border-2 border-purple-400 p-1 mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=250&q=80" alt="CV Engineer" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <h4 class="font-bold text-lg text-white font-heading">Sarah Jenkins</h4>
+                        <p class="text-xs text-purple-400 font-mono">Computer Vision Specialist</p>
+                        <p class="text-slate-400 text-xs mt-2">Expert in OpenCV motion tracking, YOLO detection & video OCR.</p>
+                        <div class="flex items-center justify-center space-x-3 mt-4 text-slate-400">
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="github" class="w-4 h-4"></i></a>
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="mail" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl border-slate-800 text-center glass-panel-hover">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-slate-800 border-2 border-amber-400 p-1 mb-4">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=250&q=80" alt="Faculty Mentor" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <h4 class="font-bold text-lg text-white font-heading">Dr. Robert Vance</h4>
+                        <p class="text-xs text-amber-400 font-mono">Faculty Mentor / Advisor</p>
+                        <p class="text-slate-400 text-xs mt-2">Department of Computer Science & Artificial Intelligence.</p>
+                        <div class="flex items-center justify-center space-x-3 mt-4 text-slate-400">
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="globe" class="w-4 h-4"></i></a>
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                            <a href="#" class="hover:text-cyan-400"><i data-lucide="mail" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Contact & Project Paper Download Box -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Paper Download Box -->
+                    <div class="lg:col-span-5 glass-panel p-8 rounded-3xl border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white font-heading mb-2">Research Paper & Documentation</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Access our detailed capstone project paper, mathematical cue formulations, dataset benchmarks, and GitHub codebase repository.
+                            </p>
+                        </div>
+                        <div class="space-y-3">
+                            <button onclick="alert('Downloading Capstone Research Paper (PDF Mockup)...')" class="w-full py-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-sm font-semibold transition-all flex items-center justify-center space-x-2">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Download Project Report (PDF)</span>
+                            </button>
+                            <a href="https://github.com" target="_blank" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-sm font-semibold transition-all flex items-center justify-center space-x-2">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                                <span>View GitHub Source Code</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Inquiry Form -->
+                    <div class="lg:col-span-7 glass-panel p-8 rounded-3xl border-slate-800">
+                        <h4 class="text-2xl font-bold text-white font-heading mb-2">Project Inquiry & Feedback</h4>
+                        <p class="text-slate-400 text-sm mb-6">Have questions or want to collaborate on sports AI video processing? Send us a message.</p>
+
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Your Name</label>
+                                    <input type="text" required placeholder="e.g. John Doe" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-cyan-400 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Email Address</label>
+                                    <input type="email" required placeholder="john@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-cyan-400 transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1">Subject / Interest</label>
+                                <select class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-cyan-400 transition-colors">
+                                    <option>Academic Inquiry</option>
+                                    <option>Dataset & Model Weights Request</option>
+                                    <option>Collaboration Opportunity</option>
+                                    <option>General Feedback</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1">Message</label>
+                                <textarea rows="3" required placeholder="Your message..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-cyan-400 transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-bold text-sm hover:opacity-95 transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center space-x-2">
+                                <span>Send Message</span>
+                                <i data-lucide="send" class="w-4 h-4 fill-black"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- SECTION 8: FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-slate-200">Automated Sports Highlight Generation</span>
+                        <p class="text-xs text-slate-500">Audio-Visual Cue Detection Capstone Project © 2026</p>
+                    </div>
+                </div>
+
+                <!-- Tech Badges -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-400">Python 3.11</span>
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-400">PyTorch</span>
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-400">OpenCV</span>
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-400">Librosa</span>
+                    <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-400">Tailwind CSS</span>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Toast Notification for Form Submissions -->
+    <div id="toast-notification" class="hidden fixed bottom-6 right-6 z-50 p-4 rounded-2xl glass-panel border-emerald-500/40 bg-slate-950/90 text-emerald-300 shadow-2xl flex items-center space-x-3 transition-all">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="check" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h5 class="font-bold text-sm text-white">Message Sent Successfully</h5>
+            <p class="text-xs text-slate-400">Thank you for your inquiry. Our team will get back to you soon!</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Video Upload AI Processing -->
+    <div id="upload-status-toast" class="hidden fixed bottom-6 right-6 z-50 p-4 rounded-2xl glass-panel border-cyan-500/40 bg-slate-950/90 text-cyan-300 shadow-2xl flex items-center space-x-3 transition-all">
+        <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center animate-spin">
+            <i data-lucide="loader-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h5 class="font-bold text-sm text-white">AI Scanning Uploaded Video...</h5>
+            <p class="text-xs text-slate-400">Extracting acoustic frequencies, STFT peaks, and spatial optical flow.</p>
+        </div>
+    </div>
+
+
+    <!-- Lucide Icons Initialize -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <!-- Application Logic Script -->
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
